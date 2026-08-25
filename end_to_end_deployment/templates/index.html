@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #ddefff;
+        }
+    </style>
+
+    <title>Customer Churn Prediction</title>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="py-5 text-center">
+
+        <h2>Customer Churn Prediction</h2>
+
+        <p class="lead">
+            Enter the customer information below to estimate churn probability.
+        </p>
+
+        <!-- Information about missing values -->
+        <div class="alert alert-info mt-4" role="alert">
+            Fields marked <strong>Optional</strong> may be left blank if the information is unavailable.
+            Missing values will be handled automatically by the model.
+        </div>
+
+    </div>
+
+    <h4 class="mb-4">Customer Details</h4>
+
+    <form action="{{ url_for('index_page') }}" method="post">
+
+        <!-- Row 1 -->
+        <div class="row">
+
+            <!-- OPTIONAL -->
+            <div class="col-md-3 mb-3">
+                <label for="Tenure">
+                    Tenure <small class="text-muted">(Optional)</small>
+                </label>
+                <input type="number"
+                       step="any"
+                       class="form-control"
+                       id="Tenure"
+                       name="Tenure">
+            </div>
+
+            <!-- REQUIRED -->
+            <div class="col-md-3 mb-3">
+                <label for="Citytier">City Tier</label>
+                <select id="Citytier"
+                        name="Citytier"
+                        class="form-control"
+                        required>
+
+                    <option value="" selected disabled>Select</option>
+                    <option value="1">Tier 1</option>
+                    <option value="2">Tier 2</option>
+                    <option value="3">Tier 3</option>
+
+                </select>
+            </div>
+
+            <!-- OPTIONAL -->
+            <div class="col-md-3 mb-3">
+                <label for="Warehousetohome">
+                    Warehouse to Home <small class="text-muted">(Optional)</small>
+                </label>
+                <input type="number"
+                       step="any"
+                       class="form-control"
+                       id="Warehousetohome"
+                       name="Warehousetohome">
+            </div>
+
+            <!-- REQUIRED -->
+            <div class="col-md-3 mb-3">
+                <label for="Gender">Gender</label>
+                <select id="Gender"
+                        name="Gender"
+                        class="form-control"
+                        required>
+
+                    <option value="" selected disabled>Select</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+
+                </select>
+            </div>
+
+        </div>
+
+        <!-- Row 2 -->
+        <div class="row">
+
+            <!-- OPTIONAL -->
+            <div class="col-md-3 mb-3">
+                <label for="Hourspendonapp">
+                    Hours Spent on App <small class="text-muted">(Optional)</small>
+                </label>
+                <input type="number"
+                       step="any"
+                       class="form-control"
+                       id="Hourspendonapp"
+                       name="Hourspendonapp">
+            </div>
+
+            <!-- REQUIRED -->
+            <div class="col-md-3 mb-3">
+                <label for="Numberofdeviceregistered">
+                    Registered Devices
+                </label>
+                <input type="number"
+                       class="form-control"
+                       id="Numberofdeviceregistered"
+                       name="Numberofdeviceregistered"
+                       required>
+            </div>
+
+            <!-- REQUIRED -->
+            <div class="col-md-3 mb-3">
+                <label for="Preferedordercat">
+                    Preferred Order Category
+                </label>
+
+                <select id="Preferedordercat"
+                        name="Preferedordercat"
+                        class="form-control"
+                        required>
+
+                    <option value="" selected disabled>Select</option>
+                    <option value="Laptop & Accessory">Laptop & Accessory</option>
+                    <option value="Mobile Phone">Mobile Phone</option>
+                    <option value="Mobile">Mobile</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Grocery">Grocery</option>
+                    <option value="Others">Others</option>
+
+                </select>
+            </div>
+
+            <!-- REQUIRED -->
+            <div class="col-md-3 mb-3">
+                <label for="Satisfactionscore">
+                    Satisfaction Score
+                </label>
+
+                <select id="Satisfactionscore"
+                        name="Satisfactionscore"
+                        class="form-control"
+                        required>
+
+                    <option value="" selected disabled>Select</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+
+                </select>
+            </div>
+
+        </div>
+
+        <!-- Row 3 -->
+        <div class="row">
+
+            <!-- REQUIRED -->
+            <div class="col-md-3 mb-3">
+                <label for="Maritalstatus">Marital Status</label>
+
+                <select id="Maritalstatus"
+                        name="Maritalstatus"
+                        class="form-control"
+                        required>
+
+                    <option value="" selected disabled>Select</option>
+                    <option value="Divorced">Divorced</option>
+                    <option value="Married">Married</option>
+                    <option value="Single">Single</option>
+
+                </select>
+            </div>
+
+            <!-- REQUIRED -->
+            <div class="col-md-3 mb-3">
+                <label for="Numberofaddress">
+                    Number of Addresses
+                </label>
+
+                <input type="number"
+                       class="form-control"
+                       id="Numberofaddress"
+                       name="Numberofaddress"
+                       required>
+            </div>
+
+            <!-- REQUIRED -->
+            <div class="col-md-3 mb-3">
+                <label for="Complain">Complaint</label>
+
+                <select id="Complain"
+                        name="Complain"
+                        class="form-control"
+                        required>
+
+                    <option value="" selected disabled>Select</option>
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+
+                </select>
+            </div>
+
+            <!-- OPTIONAL -->
+            <div class="col-md-3 mb-3">
+                <label for="Orderamounthikefromlastyear">
+                    Order Amount Hike From Last Year (%)
+                    <small class="text-muted">(Optional)</small>
+                </label>
+
+                <input type="number"
+                       step="any"
+                       class="form-control"
+                       id="Orderamounthikefromlastyear"
+                       name="Orderamounthikefromlastyear">
+            </div>
+
+        </div>
+
+        <!-- Row 4 -->
+        <div class="row">
+
+            <!-- OPTIONAL -->
+            <div class="col-md-3 mb-3">
+                <label for="Couponused">
+                    Coupons Used <small class="text-muted">(Optional)</small>
+                </label>
+
+                <input type="number"
+                       step="any"
+                       class="form-control"
+                       id="Couponused"
+                       name="Couponused">
+            </div>
+
+            <!-- OPTIONAL -->
+            <div class="col-md-3 mb-3">
+                <label for="Ordercount">
+                    Order Count <small class="text-muted">(Optional)</small>
+                </label>
+
+                <input type="number"
+                       step="any"
+                       class="form-control"
+                       id="Ordercount"
+                       name="Ordercount">
+            </div>
+
+            <!-- OPTIONAL -->
+            <div class="col-md-3 mb-3">
+                <label for="Daysincelastorder">
+                    Days Since Last Order <small class="text-muted">(Optional)</small>
+                </label>
+
+                <input type="number"
+                       step="any"
+                       class="form-control"
+                       id="Daysincelastorder"
+                       name="Daysincelastorder">
+            </div>
+
+            <!-- REQUIRED -->
+            <div class="col-md-3 mb-3">
+                <label for="Cashbackamount">
+                    Cashback Amount
+                </label>
+
+                <input type="number"
+                       step="any"
+                       class="form-control"
+                       id="Cashbackamount"
+                       name="Cashbackamount"
+                       required>
+            </div>
+
+        </div>
+
+        <!-- Prediction button -->
+        <button class="btn btn-primary btn-lg btn-block mt-3"
+                type="submit">
+            Predict Churn
+        </button>
+
+    </form>
+
+    <footer class="my-5 pt-5 text-muted text-center">
+        <p>Customer Churn Prediction</p>
+    </footer>
+
+</div>
+
+</body>
+
+</html>

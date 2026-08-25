@@ -1,0 +1,20 @@
+{
+    "data_columns": [
+        "tenure",
+        "citytier",
+        "warehousetohome",
+        "gender",
+        "hourspendonapp",
+        "numberofdeviceregistered",
+        "preferedordercat",
+        "satisfactionscore",
+        "maritalstatus",
+        "numberofaddress",
+        "complain",
+        "orderamounthikefromlastyear",
+        "couponused",
+        "ordercount",
+        "daysincelastorder",
+        "cashbackamount"
+    ]
+}

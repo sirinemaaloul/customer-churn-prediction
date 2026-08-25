@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Result</title>
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #ddefff;
+        }
+
+        .prediction-container {
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .prediction {
+            font-size: 20px;
+        }
+
+        .churn {
+            color: red;
+        }
+
+        .not-churn {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="prediction-container">
+
+        <h1>Prediction Result</h1>
+
+        <p class="prediction">
+            The customer is predicted to:
+        </p>
+
+        <h2 class="{% if data['prediction'] == 'Churn' %}churn{% else %}not-churn{% endif %}">
+            {{ data['prediction'] }}
+        </h2>
+
+        <p class="prediction">
+            Predicted churn probability:
+            <strong>{{ "%.1f"|format(data['prediction_probability'] * 100) }}%</strong>
+        </p>
+
+        <a href="{{ url_for('index_page') }}" class="btn btn-primary mt-4">
+            Make Another Prediction
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
