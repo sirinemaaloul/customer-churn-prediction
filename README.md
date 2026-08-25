@@ -78,4 +78,4 @@ Users can enter customer information and receive:
 
 Missing values for supported fields are handled automatically by the preprocessing pipeline.
 
-[Launch Application](YOUR_APP_URL)
+[Launch Application] https://customer-churn-prediction-u5nq.onrender.com
