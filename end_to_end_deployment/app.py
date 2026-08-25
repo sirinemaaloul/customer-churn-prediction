@@ -6,7 +6,6 @@ import json
 
 app = Flask(__name__)
 
-# Load the trained pipeline
 with open("model/churn_prediction_model.pkl", "rb") as file:
     model = pickle.load(file)
 
